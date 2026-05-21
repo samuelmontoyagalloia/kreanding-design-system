@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kreanding — Identidad v5</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #111010;
+  --paper:      #F5F2ED;
+  --paper-warm: #EDE9E1;
+  --white:      #FDFCFA;
+  --amber:      #C8860A;
+  --amber-dim:  #A06D08;
+  --stone:      #7A7570;
+  --dust:       #C8C2B8;
+  --gap:        100px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--paper); color:var(--ink); font-family:'DM Sans',sans-serif; font-weight:300; overflow-x:hidden; }
+
+.grain { pointer-events:none; position:fixed; inset:0; z-index:999; opacity:.022;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── HERO ── */
+.hero { min-height:100vh; background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.hero-glow { position:absolute; width:600px; height:600px; background:radial-gradient(circle,rgba(200,134,10,.055) 0%,transparent 60%); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none; }
+.hero-eyebrow { font-family:'DM Sans',sans-serif; font-size:9px; font-weight:500; letter-spacing:.38em; text-transform:uppercase; color:var(--amber); margin-bottom:72px; opacity:0; animation:up .8s ease .1s forwards; }
+
+.lockup { display:flex; flex-direction:column; align-items:center; gap:32px; opacity:0; animation:up .8s ease .35s forwards; }
+
+.wordmark {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:600;
+  font-size:52px;
+  letter-spacing:.01em;
+  color:var(--ink);
+  line-height:1;
+}
+
+.tagline {
+  margin-top:24px;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:300;
+  font-size:19px;
+  color:var(--stone);
+  letter-spacing:.01em;
+  line-height:1.65;
+  text-align:center;
+  max-width:440px;
+  opacity:0;
+  animation:up .8s ease .75s forwards;
+}
+
+@keyframes up { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── LAYOUT ── */
+.wrap { max-width:1080px; margin:0 auto; padding:0 40px; }
+.block { padding:var(--gap) 40px; max-width:1080px; margin:0 auto; }
+.rule { height:1px; background:var(--dust); max-width:1080px; margin:0 auto; }
+
+.eyebrow { font-family:'DM Sans',sans-serif; font-size:9px; font-weight:500; letter-spacing:.38em; text-transform:uppercase; color:var(--amber); margin-bottom:36px; display:block; }
+
+.sh {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;
+  font-size:clamp(26px,3.6vw,42px);
+  line-height:1.1;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  margin-bottom:18px;
+}
+
+.sb { font-size:15px; line-height:1.85; color:var(--stone); max-width:520px; font-weight:300; }
+
+/* ── LOGO SYSTEM ── */
+.logo-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3px; margin-top:52px; }
+.lcell { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 28px 48px; gap:22px; position:relative; min-height:220px; }
+.lcell.dk { background:var(--ink); }
+.lcell.lt { background:var(--white); border:1px solid var(--dust); }
+.lcell.wm { background:var(--paper-warm); }
+.clabel { position:absolute; bottom:16px; font-size:8px; font-family:'DM Sans',sans-serif; letter-spacing:.26em; text-transform:uppercase; color:var(--stone); }
+.clabel.inv { color:#3A3836; }
+
+.wm-cell { font-family:'Bricolage Grotesque',sans-serif; font-weight:600; font-size:18px; letter-spacing:.01em; }
+.wm-cell.d { color:var(--white); }
+.wm-cell.l { color:var(--ink); }
+
+/* ── PALETTE ── */
+.pal { display:grid; grid-template-columns:repeat(5,1fr); gap:3px; margin-top:52px; }
+.sw-rect { height:130px; }
+.sw-info { padding:12px 0 0; }
+.sw-n { font-size:11px; font-weight:500; color:var(--ink); margin-bottom:2px; font-family:'DM Sans',sans-serif; }
+.sw-h { font-family:monospace; font-size:10px; color:var(--stone); }
+.sw-u { font-size:10px; color:var(--dust); margin-top:2px; }
+
+/* ── TYPOGRAPHY ── */
+.trows { margin-top:52px; display:flex; flex-direction:column; }
+.trow { display:grid; grid-template-columns:180px 1fr; gap:40px; align-items:start; padding:40px 0; border-bottom:1px solid var(--dust); }
+.trow:first-child { border-top:1px solid var(--dust); }
+.tmeta { display:flex; flex-direction:column; gap:4px; padding-top:4px; }
+.tr { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.3em; text-transform:uppercase; color:var(--amber); }
+.tn { font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; color:var(--ink); }
+.ts { font-size:10px; font-family:monospace; color:var(--stone); }
+
+.t-disp {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:300;
+  font-size:clamp(36px,5vw,62px);
+  line-height:1.1;
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+
+.t-head {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:700;
+  font-size:clamp(22px,3vw,36px);
+  letter-spacing:-.01em;
+  color:var(--ink);
+  line-height:1.1;
+}
+
+.t-bod { font-family:'DM Sans',sans-serif; font-size:16px; line-height:1.85; color:var(--stone); max-width:440px; font-weight:300; }
+.t-lbl { font-family:'DM Sans',sans-serif; font-size:9px; font-weight:500; letter-spacing:.36em; text-transform:uppercase; color:var(--amber); }
+
+/* ── VOICE ── */
+.voice { background:var(--ink); padding:88px 40px; }
+.voice-in { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.vq {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:300;
+  font-size:clamp(20px,2.8vw,30px);
+  color:var(--white);
+  line-height:1.6;
+  letter-spacing:-.005em;
+}
+.vq em { color:var(--amber); font-style:normal; font-weight:600; }
+.pillars { display:flex; flex-direction:column; gap:24px; }
+.pillar { padding-left:18px; border-left:2px solid var(--amber); display:flex; flex-direction:column; gap:4px; }
+.pn { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--white); }
+.pd { font-family:'DM Sans',sans-serif; font-size:12px; color:var(--stone); line-height:1.6; }
+
+/* ── CONCEPT ── */
+.concept { background:var(--white); padding:var(--gap) 40px; border-top:1px solid var(--dust); border-bottom:1px solid var(--dust); }
+.concept-in { max-width:1080px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+.concept-svg { display:flex; align-items:center; justify-content:center; background:var(--paper); padding:56px; }
+.concept-items { display:flex; flex-direction:column; gap:24px; }
+.ci { display:flex; flex-direction:column; gap:4px; }
+.ci-n { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.28em; color:var(--amber); text-transform:uppercase; font-weight:500; }
+.ci-t { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:13px; color:var(--ink); text-transform:uppercase; letter-spacing:.05em; }
+.ci-b { font-family:'DM Sans',sans-serif; font-size:12px; color:var(--stone); line-height:1.65; }
+
+/* ── APPS ── */
+.apps-bg { background:var(--paper-warm); padding:var(--gap) 40px; }
+.apps-in { max-width:1080px; margin:0 auto; }
+.apps-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-top:52px; }
+
+.mcard { padding:40px; aspect-ratio:1.75/1; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; }
+.mcard.dk { background:var(--ink); }
+.mcard.lt { background:var(--white); }
+.mc-top { display:flex; align-items:center; gap:10px; }
+.mc-wm { font-family:'Bricolage Grotesque',sans-serif; font-weight:600; font-size:11px; letter-spacing:.01em; }
+.mc-wm.d { color:var(--white); }
+.mc-wm.l { color:var(--ink); }
+.mc-bot { display:flex; flex-direction:column; gap:2px; }
+.mc-name { font-family:'Bricolage Grotesque',sans-serif; font-weight:300; font-size:18px; }
+.mc-name.d { color:var(--white); }
+.mc-name.l { color:var(--ink); }
+.mc-role { font-family:'DM Sans',sans-serif; font-size:8px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber); margin-top:3px; }
+.mc-contact { font-family:'DM Sans',sans-serif; font-size:9px; color:var(--stone); margin-top:5px; letter-spacing:.03em; }
+
+.mslide { background:var(--ink); padding:40px; aspect-ratio:1.75/1; display:flex; flex-direction:column; justify-content:center; gap:12px; position:relative; overflow:hidden; }
+.mslide::after { content:''; position:absolute; right:-40px; top:-40px; width:220px; height:220px; background:radial-gradient(circle,rgba(200,134,10,.1) 0%,transparent 70%); pointer-events:none; }
+.sl-eye { font-family:'DM Sans',sans-serif; font-size:8px; letter-spacing:.34em; text-transform:uppercase; color:var(--amber); }
+.sl-title { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:17px; color:var(--white); line-height:1.25; max-width:280px; letter-spacing:-.01em; }
+.sl-bod { font-family:'DM Sans',sans-serif; font-size:11px; color:var(--stone); line-height:1.7; max-width:250px; }
+.sl-logo { position:absolute; bottom:18px; right:18px; display:flex; align-items:center; gap:6px; }
+.sl-wm { font-family:'Bricolage Grotesque',sans-serif; font-weight:600; font-size:8px; letter-spacing:.01em; color:rgba(253,252,250,.2); }
+
+.msocial { background:var(--white); padding:40px; aspect-ratio:1/1; display:flex; flex-direction:column; justify-content:space-between; }
+.so-top { display:flex; justify-content:space-between; align-items:flex-start; }
+.so-num { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:68px; color:var(--dust); line-height:1; letter-spacing:-.03em; }
+.so-body { display:flex; flex-direction:column; gap:9px; }
+.so-title { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:19px; color:var(--ink); line-height:1.15; letter-spacing:-.01em; }
+.so-text { font-family:'DM Sans',sans-serif; font-size:12px; color:var(--stone); line-height:1.7; max-width:230px; }
+.so-footer { display:flex; justify-content:space-between; align-items:center; }
+.so-handle { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--amber); font-weight:500; }
+
+.mweb { background:var(--paper); grid-column:span 2; overflow:hidden; border:1px solid var(--dust); }
+.web-bar { display:flex; justify-content:space-between; align-items:center; padding:16px 36px; border-bottom:1px solid var(--dust); background:var(--white); }
+.web-wm { font-family:'Bricolage Grotesque',sans-serif; font-weight:600; font-size:13px; letter-spacing:.01em; color:var(--ink); display:flex; align-items:center; gap:8px; }
+.web-links { display:flex; gap:28px; }
+.web-link { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--stone); }
+.btn-amber { background:var(--amber); color:var(--white); font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:9px; letter-spacing:.12em; text-transform:uppercase; padding:10px 18px; border:none; cursor:pointer; }
+.web-hero { padding:64px 36px 72px; display:flex; flex-direction:column; gap:18px; max-width:680px; }
+.web-eye { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.34em; text-transform:uppercase; color:var(--amber); font-weight:500; }
+.web-h1 { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(26px,3.8vw,46px); color:var(--ink); line-height:1.05; letter-spacing:-.02em; }
+.web-h1 span { color:var(--amber); }
+.web-sub { font-family:'DM Sans',sans-serif; font-size:14px; color:var(--stone); line-height:1.8; max-width:400px; }
+.web-btns { display:flex; gap:10px; margin-top:6px; flex-wrap:wrap; }
+.btn-outline { background:transparent; color:var(--ink); font-family:'DM Sans',sans-serif; font-weight:400; font-size:10px; letter-spacing:.15em; text-transform:uppercase; padding:12px 20px; border:1px solid var(--dust); cursor:pointer; }
+
+/* ── FOOTER ── */
+.foot { padding:64px 40px; max-width:1080px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:28px; }
+.foot-logo { display:flex; flex-direction:column; gap:9px; }
+.foot-wm { font-family:'Bricolage Grotesque',sans-serif; font-weight:600; font-size:24px; letter-spacing:.01em; color:var(--ink); }
+.foot-tag { font-family:'Bricolage Grotesque',sans-serif; font-weight:300; font-size:15px; color:var(--stone); letter-spacing:.01em; }
+.foot-meta { text-align:right; display:flex; flex-direction:column; gap:4px; }
+.foot-item { font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.09em; color:var(--dust); }
+
+@media(max-width:768px){
+  .logo-grid,.pal,.apps-grid{grid-template-columns:1fr;}
+  .mweb{grid-column:span 1;}
+  .voice-in,.concept-in{grid-template-columns:1fr;gap:40px;}
+  .trow{grid-template-columns:1fr;}
+  .web-links{display:none;}
+  .foot{flex-direction:column;align-items:flex-start;}
+  .foot-meta{text-align:left;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- LOGO SVG LITERAL from uploaded file — embedded as reusable symbol -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="logo-original" viewBox="0 0 1016 1075" preserveAspectRatio="xMidYMid meet">
+    <!-- White background path removed — transparent -->
+    <path fill="#010101" opacity="1.000000" stroke="none" d="
+      M313.992981,948.733398 C265.035156,948.734375 216.576096,948.734375 167.810699,948.734375
+      C167.810699,652.275757 167.810699,356.368439 167.810699,60.188728
+      C221.853607,60.188728 275.591644,60.188728 329.852234,60.188728
+      C329.852234,182.104721 329.852234,303.849091 329.852234,425.683899
+      C450.124878,404.569031 564.368896,328.416595 628.129822,229.487671
+      C602.667542,221.434723 577.371887,213.434479 550.858704,205.049149
+      C632.587219,158.183029 713.304138,111.897011 794.924377,65.092995
+      C803.468811,151.911118 811.925415,237.836151 820.490051,324.859314
+      C796.906555,310.675598 774.160889,296.995758 750.963745,283.044403
+      C703.127380,362.154663 639.561646,425.516022 560.393738,474.705048
+      C566.447632,475.936157 571.559998,476.867188 576.621521,478.021454
+      C652.142883,495.244232 714.746521,533.330444 762.205933,594.821289
+      C796.760193,639.591553 815.514893,690.608032 814.696716,747.411804
+      C813.486633,831.421936 775.750549,895.421997 701.758423,934.778748
+      C622.255493,977.066833 541.693176,973.635864 464.674561,927.372986
+      C418.146790,899.425049 389.079468,857.304749 379.389557,803.091431
+      C368.040985,739.598145 396.976105,675.883179 451.243561,645.762390
+      C488.759766,624.939392 528.471802,619.506409 569.297180,634.193054
+      C608.957092,648.460327 636.993835,675.151428 647.828369,716.901978
+      C655.465088,746.329956 652.277832,774.693604 633.135925,799.491821
+      C621.054565,815.143127 605.109558,824.536804 584.632324,823.925537
+      C558.428833,823.143311 540.594971,797.738708 549.181335,773.402771
+      C550.586243,769.420959 552.914795,765.511108 555.673279,762.305237
+      C566.873657,749.288452 565.332153,730.880310 551.542297,720.298523
+      C535.506287,707.993164 518.250244,708.034912 500.726501,716.531372
+      C475.201996,728.907043 461.202850,756.834290 465.526642,786.098022
+      C470.377350,818.927917 488.443237,842.870728 516.486694,859.327820
+      C575.596924,894.016052 655.815063,881.250244 699.027954,827.455505
+      C723.106140,797.480957 730.334534,762.779175 725.299133,725.402832
+      C719.162903,679.856140 696.895142,642.729309 661.881958,613.803955
+      C565.634521,534.291321 424.187195,542.052368 336.866974,630.827942
+      C332.050995,635.724121 329.726776,640.605835 329.744720,647.782043
+      C329.989532,745.946777 329.882355,844.112366 329.861847,942.277771
+      C329.861450,944.235107 329.861786,946.192444 329.861786,948.732361
+      C324.388367,948.732361 319.440063,948.732361 313.992981,948.733398z"/>
+    <!-- Amber faceted arrowhead -->
+    <path fill="#C6A565" opacity="1.000000" stroke="none" d="
+      M708.991455,225.060059 C700.451172,222.390991 691.897217,219.764496 683.373230,217.044342
+      C663.401794,210.671127 643.444702,204.253036 622.382690,197.500778
+      C625.237854,195.727173 627.331116,194.339859 629.503540,193.090240
+      C673.250732,167.925919 717.004822,142.773651 760.767212,117.635773
+      C763.190430,116.243843 765.697144,114.997391 768.575195,114.021271
+      C768.980530,115.222610 768.975586,116.085876 768.663818,117.104561
+      C766.476257,120.367043 764.478760,123.410011 762.733948,126.591545
+      C751.336609,147.374222 739.936890,168.155975 728.655884,189.001862
+      C722.363953,200.628494 716.299194,212.378082 709.885315,224.165253
+      C709.422913,224.525528 709.207214,224.792786 708.991455,225.060059z"/>
+    <path fill="#A17E43" opacity="1.000000" stroke="none" d="
+      M710.132019,224.072235 C716.299194,212.378082 722.363953,200.628494 728.655884,189.001862
+      C739.936890,168.155975 751.336609,147.374222 762.733948,126.591545
+      C764.478760,123.410011 766.476257,120.367043 768.727539,117.520523
+      C769.402954,120.232094 769.554260,122.714455 770.046997,125.127098
+      C770.860352,129.110367 771.894226,133.048615 772.835205,137.005829
+      C772.912781,137.448181 772.990417,137.890518 772.736572,138.955399
+      C772.606079,144.674988 772.662048,149.782867 773.041138,154.866638
+      C773.643494,162.945602 774.342468,171.021393 775.214417,179.075348
+      C776.724854,193.027374 778.510620,206.950043 779.969482,220.907104
+      C781.154663,232.245697 782.000916,243.619522 783.110413,254.966660
+      C783.181885,255.697205 784.225586,256.332672 784.816956,257.012360
+      C784.919373,257.754639 785.021729,258.496948 784.792725,259.871033
+      C784.179626,262.494537 783.898071,264.486176 783.623596,266.427216
+      C782.156433,266.427216 780.925171,266.427216 779.693970,266.427216
+      C779.693970,266.427216 779.670044,266.350372 779.605347,266.004913
+      C778.845276,265.506653 778.149963,265.353851 777.454590,265.201050
+      C777.454590,265.201080 777.186829,265.233185 777.047607,264.792908
+      C774.181824,262.300323 771.647217,259.898254 768.686279,258.272858
+      C763.491699,255.421356 758.035767,253.045715 752.689331,250.470734
+      C752.689331,250.470734 752.730835,250.445709 752.654785,250.069427
+      C751.696228,249.479080 750.813721,249.265015 749.931152,249.050934
+      C749.931152,249.050934 749.997375,249.005356 749.956543,248.681107
+      C745.551758,245.966095 741.187744,243.575333 736.823792,241.184555
+      C736.823792,241.184555 736.940002,241.120239 736.813110,240.817810
+      C734.979553,239.735229 733.272827,238.955063 731.566162,238.174881
+      C729.485168,237.045319 727.404114,235.915771 725.001526,234.224396
+      C724.075989,233.461548 723.472046,233.260529 722.868103,233.059525
+      C722.355347,232.861542 721.842651,232.663559 721.109741,231.887207
+      C719.881165,230.912979 718.872742,230.517136 717.864258,230.121277
+      C717.864258,230.121277 717.945312,230.069412 717.803833,229.831863
+      C717.081421,229.415359 716.500549,229.236404 715.919617,229.057449
+      C715.919617,229.057449 715.993652,229.010818 715.935730,228.686462
+      C714.867493,227.955872 713.857239,227.549652 712.846924,227.143433
+      C712.846924,227.143433 712.914062,227.073807 712.766113,226.832428
+      C712.213013,226.456177 711.807800,226.321304 711.402649,226.186432
+      C711.402649,226.186432 711.177917,226.288712 711.074463,225.911469
+      C710.691345,225.046906 710.411682,224.559570 710.132019,224.072235z"/>
+    <path fill="#8F764F" opacity="1.000000" stroke="none" d="
+      M784.881042,256.568665 C784.225586,256.332672 783.181885,255.697205 783.110413,254.966660
+      C782.000916,243.619522 781.154663,232.245697 779.969482,220.907104
+      C778.510620,206.950043 776.724854,193.027374 775.214417,179.075348
+      C774.342468,171.021393 773.643494,162.945602 773.041138,154.866638
+      C772.662048,149.782867 772.606079,144.674988 772.692810,139.291687
+      C774.282715,150.564163 775.674927,162.113602 776.868958,173.683487
+      C779.532837,199.495926 782.102661,225.318115 784.692139,251.138199
+      C784.858032,252.792297 784.864502,254.462357 784.881042,256.568665z"/>
+    <path fill="#8F764F" opacity="1.000000" stroke="none" d="
+      M752.828735,250.757660 C758.035767,253.045715 763.491699,255.421356 768.686279,258.272858
+      C771.647217,259.898254 774.181824,262.300323 776.953064,264.696747
+      C768.987854,260.375427 760.977966,255.709991 752.828735,250.757660z"/>
+    <path fill="#8F764F" opacity="1.000000" stroke="none" d="
+      M779.848877,266.722778 C780.925171,266.427216 782.156433,266.427216 783.623596,266.427216
+      C783.898071,264.486176 784.179626,262.494537 784.749268,260.245148
+      C785.494873,263.134827 785.952454,266.282227 786.607666,270.789246
+      C783.683228,269.119324 781.843506,268.068848 779.848877,266.722778z"/>
+  </symbol>
+
+  <!-- Inverted version for dark backgrounds -->
+  <symbol id="logo-inverted" viewBox="0 0 1016 1075" preserveAspectRatio="xMidYMid meet">
+    <path fill="#FDFCFA" opacity="1.000000" stroke="none" d="
+      M313.992981,948.733398 C265.035156,948.734375 216.576096,948.734375 167.810699,948.734375
+      C167.810699,652.275757 167.810699,356.368439 167.810699,60.188728
+      C221.853607,60.188728 275.591644,60.188728 329.852234,60.188728
+      C329.852234,182.104721 329.852234,303.849091 329.852234,425.683899
+      C450.124878,404.569031 564.368896,328.416595 628.129822,229.487671
+      C602.667542,221.434723 577.371887,213.434479 550.858704,205.049149
+      C632.587219,158.183029 713.304138,111.897011 794.924377,65.092995
+      C803.468811,151.911118 811.925415,237.836151 820.490051,324.859314
+      C796.906555,310.675598 774.160889,296.995758 750.963745,283.044403
+      C703.127380,362.154663 639.561646,425.516022 560.393738,474.705048
+      C566.447632,475.936157 571.559998,476.867188 576.621521,478.021454
+      C652.142883,495.244232 714.746521,533.330444 762.205933,594.821289
+      C796.760193,639.591553 815.514893,690.608032 814.696716,747.411804
+      C813.486633,831.421936 775.750549,895.421997 701.758423,934.778748
+      C622.255493,977.066833 541.693176,973.635864 464.674561,927.372986
+      C418.146790,899.425049 389.079468,857.304749 379.389557,803.091431
+      C368.040985,739.598145 396.976105,675.883179 451.243561,645.762390
+      C488.759766,624.939392 528.471802,619.506409 569.297180,634.193054
+      C608.957092,648.460327 636.993835,675.151428 647.828369,716.901978
+      C655.465088,746.329956 652.277832,774.693604 633.135925,799.491821
+      C621.054565,815.143127 605.109558,824.536804 584.632324,823.925537
+      C558.428833,823.143311 540.594971,797.738708 549.181335,773.402771
+      C550.586243,769.420959 552.914795,765.511108 555.673279,762.305237
+      C566.873657,749.288452 565.332153,730.880310 551.542297,720.298523
+      C535.506287,707.993164 518.250244,708.034912 500.726501,716.531372
+      C475.201996,728.907043 461.202850,756.834290 465.526642,786.098022
+      C470.377350,818.927917 488.443237,842.870728 516.486694,859.327820
+      C575.596924,894.016052 655.815063,881.250244 699.027954,827.455505
+      C723.106140,797.480957 730.334534,762.779175 725.299133,725.402832
+      C719.162903,679.856140 696.895142,642.729309 661.881958,613.803955
+      C565.634521,534.291321 424.187195,542.052368 336.866974,630.827942
+      C332.050995,635.724121 329.726776,640.605835 329.744720,647.782043
+      C329.989532,745.946777 329.882355,844.112366 329.861847,942.277771
+      C329.861450,944.235107 329.861786,946.192444 329.861786,948.732361
+      C324.388367,948.732361 319.440063,948.732361 313.992981,948.733398z"/>
+    <path fill="#C6A565" opacity="1.000000" stroke="none" d="
+      M708.991455,225.060059 C700.451172,222.390991 691.897217,219.764496 683.373230,217.044342
+      C663.401794,210.671127 643.444702,204.253036 622.382690,197.500778
+      C625.237854,195.727173 627.331116,194.339859 629.503540,193.090240
+      C673.250732,167.925919 717.004822,142.773651 760.767212,117.635773
+      C763.190430,116.243843 765.697144,114.997391 768.575195,114.021271
+      C768.980530,115.222610 768.975586,116.085876 768.663818,117.104561
+      C766.476257,120.367043 764.478760,123.410011 762.733948,126.591545
+      C751.336609,147.374222 739.936890,168.155975 728.655884,189.001862
+      C722.363953,200.628494 716.299194,212.378082 709.885315,224.165253
+      C709.422913,224.525528 709.207214,224.792786 708.991455,225.060059z"/>
+    <path fill="#A17E43" opacity="1.000000" stroke="none" d="
+      M710.132019,224.072235 C716.299194,212.378082 722.363953,200.628494 728.655884,189.001862
+      C739.936890,168.155975 751.336609,147.374222 762.733948,126.591545
+      C764.478760,123.410011 766.476257,120.367043 768.727539,117.520523
+      C769.402954,120.232094 769.554260,122.714455 770.046997,125.127098
+      C770.860352,129.110367 771.894226,133.048615 772.835205,137.005829
+      C772.912781,137.448181 772.990417,137.890518 772.736572,138.955399
+      C772.606079,144.674988 772.662048,149.782867 773.041138,154.866638
+      C773.643494,162.945602 774.342468,171.021393 775.214417,179.075348
+      C776.724854,193.027374 778.510620,206.950043 779.969482,220.907104
+      C781.154663,232.245697 782.000916,243.619522 783.110413,254.966660
+      C783.181885,255.697205 784.225586,256.332672 784.816956,257.012360
+      C784.919373,257.754639 785.021729,258.496948 784.792725,259.871033
+      C784.179626,262.494537 783.898071,264.486176 783.623596,266.427216
+      C782.156433,266.427216 780.925171,266.427216 779.693970,266.427216
+      C779.670044,266.350372 779.605347,266.004913 778.845276,265.506653
+      C778.149963,265.353851 777.454590,265.201050 777.047607,264.792908
+      C774.181824,262.300323 771.647217,259.898254 768.686279,258.272858
+      C763.491699,255.421356 758.035767,253.045715 752.689331,250.470734
+      C751.696228,249.479080 750.813721,249.265015 749.931152,249.050934
+      C745.551758,245.966095 741.187744,243.575333 736.823792,241.184555
+      C734.979553,239.735229 733.272827,238.955063 731.566162,238.174881
+      C729.485168,237.045319 727.404114,235.915771 725.001526,234.224396
+      C724.075989,233.461548 723.472046,233.260529 722.868103,233.059525
+      C722.355347,232.861542 721.842651,232.663559 721.109741,231.887207
+      C719.881165,230.912979 718.872742,230.517136 717.864258,230.121277
+      C717.081421,229.415359 716.500549,229.236404 715.919617,229.057449
+      C714.867493,227.955872 713.857239,227.549652 712.846924,227.143433
+      C712.213013,226.456177 711.807800,226.321304 711.402649,226.186432
+      C710.691345,225.046906 710.411682,224.559570 710.132019,224.072235z"/>
+    <path fill="#8F764F" opacity="1.000000" stroke="none" d="
+      M784.881042,256.568665 C784.225586,256.332672 783.181885,255.697205 783.110413,254.966660
+      C782.000916,243.619522 781.154663,232.245697 779.969482,220.907104
+      C778.510620,206.950043 776.724854,193.027374 775.214417,179.075348
+      C774.342468,171.021393 773.643494,162.945602 773.041138,154.866638
+      C772.662048,149.782867 772.606079,144.674988 772.692810,139.291687
+      C774.282715,150.564163 775.674927,162.113602 776.868958,173.683487
+      C779.532837,199.495926 782.102661,225.318115 784.692139,251.138199
+      C784.858032,252.792297 784.864502,254.462357 784.881042,256.568665z"/>
+    <path fill="#8F764F" opacity="1.000000" stroke="none" d="
+      M752.828735,250.757660 C758.035767,253.045715 763.491699,255.421356 768.686279,258.272858
+      C771.647217,259.898254 774.181824,262.300323 776.953064,264.696747
+      C768.987854,260.375427 760.977966,255.709991 752.828735,250.757660z"/>
+    <path fill="#8F764F" opacity="1.000000" stroke="none" d="
+      M779.848877,266.722778 C780.925171,266.427216 782.156433,266.427216 783.623596,266.427216
+      C783.898071,264.486176 784.179626,262.494537 784.749268,260.245148
+      C785.494873,263.134827 785.952454,266.282227 786.607666,270.789246
+      C783.683228,269.119324 781.843506,268.068848 779.848877,266.722778z"/>
+  </symbol>
+</svg>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">Kreanding · Identidad de Marca v5.0</div>
+  <div class="lockup">
+    <svg width="90" height="95" viewBox="0 0 1016 1075"><use href="#logo-original"/></svg>
+    <div class="wordmark">Kreanding</div>
+  </div>
+  <div class="tagline">El sistema que convierte<br>tu negocio en algo que factura.</div>
+</div>
+
+<!-- CONCEPT -->
+<div class="concept">
+  <div class="concept-in">
+    <div class="concept-svg">
+      <svg width="160" height="169" viewBox="0 0 1016 1075"><use href="#logo-original"/></svg>
+    </div>
+    <div class="concept-items">
+      <span class="eyebrow" style="margin-bottom:8px;">El significado del símbolo</span>
+      <div class="ci">
+        <span class="ci-n">Elemento 01</span>
+        <span class="ci-t">El Pilar</span>
+        <span class="ci-b">La barra vertical sólida e inamovible. Es la disciplina que lo sostiene todo. Sin base, no existe el crecimiento real.</span>
+      </div>
+      <div class="ci">
+        <span class="ci-n">Elemento 02</span>
+        <span class="ci-t">La Flecha Exponencial</span>
+        <span class="ci-b">Empieza casi plana — los resultados son invisibles al inicio. Luego se dispara hacia arriba. Así funciona el crecimiento real: lento al principio, inevitable al final.</span>
+      </div>
+      <div class="ci">
+        <span class="ci-n">Elemento 03 · Ámbar</span>
+        <span class="ci-t">La Espiral del Proceso</span>
+        <span class="ci-b">El proceso que se repite. La disciplina ejecutada una y otra vez hasta que los resultados aparecen. El "anding": siempre haciéndolo, nunca parando.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO SYSTEM -->
+<section class="block">
+  <span class="eyebrow">Sistema de Logo</span>
+  <h2 class="sh">Tres versiones.<br>Una identidad.</h2>
+  <p class="sb">Símbolo, wordmark y combinación. El sistema está diseñado para que el símbolo funcione solo a futuro, cuando la marca tenga el peso para sostenerse sin el nombre.</p>
+</section>
+
+<div class="wrap" style="padding-bottom:var(--gap);">
+  <div class="logo-grid">
+    <div class="lcell dk">
+      <svg width="44" height="46" viewBox="0 0 1016 1075"><use href="#logo-inverted"/></svg>
+      <div class="wm-cell d">Kreanding</div>
+      <span class="clabel inv">Combinación · Fondo oscuro</span>
+    </div>
+    <div class="lcell lt">
+      <svg width="44" height="46" viewBox="0 0 1016 1075"><use href="#logo-original"/></svg>
+      <div class="wm-cell l">Kreanding</div>
+      <span class="clabel">Combinación · Fondo claro</span>
+    </div>
+    <div class="lcell wm">
+      <svg width="60" height="63" viewBox="0 0 1016 1075"><use href="#logo-original"/></svg>
+      <span class="clabel">Solo símbolo · Uso futuro</span>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<!-- PALETTE -->
+<section class="block">
+  <span class="eyebrow">Paleta de Color</span>
+  <h2 class="sh">Un acento.<br>Toda la energía.</h2>
+  <p class="sb">Sistema monocromático con ámbar como único acento. Evoca valor construido con tiempo y proceso. Aparece solo donde hay acción, dirección o resultado.</p>
+  <div class="pal">
+    <div><div class="sw-rect" style="background:#111010;"></div><div class="sw-info"><div class="sw-n">Tinta</div><div class="sw-h">#111010</div><div class="sw-u" style="color:var(--stone);">Primario · Fondo oscuro</div></div></div>
+    <div><div class="sw-rect" style="background:#F5F2ED;border:1px solid #DDD8CF;"></div><div class="sw-info"><div class="sw-n">Papel</div><div class="sw-h">#F5F2ED</div><div class="sw-u" style="color:var(--stone);">Fondo base cálido</div></div></div>
+    <div><div class="sw-rect" style="background:#C8860A;"></div><div class="sw-info"><div class="sw-n">Ámbar</div><div class="sw-h">#C8860A</div><div class="sw-u" style="color:var(--stone);">Acento único · Énfasis</div></div></div>
+    <div><div class="sw-rect" style="background:#7A7570;"></div><div class="sw-info"><div class="sw-n">Piedra</div><div class="sw-h">#7A7570</div><div class="sw-u" style="color:var(--stone);">Texto secundario</div></div></div>
+    <div><div class="sw-rect" style="background:#C8C2B8;border:1px solid #DDD8CF;"></div><div class="sw-info"><div class="sw-n">Polvo</div><div class="sw-h">#C8C2B8</div><div class="sw-u" style="color:var(--stone);">Bordes · Divisores</div></div></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- TYPOGRAPHY -->
+<section class="block">
+  <span class="eyebrow">Tipografía</span>
+  <h2 class="sh">Bricolage Grotesque + DM Sans.</h2>
+  <p class="sb">Bricolage Grotesque para todo lo que tiene peso y carácter — títulos, wordmark, nombres, pilares. DM Sans para cuerpo y labels — legible, precisa, invisible cuando debe serlo.</p>
+  <div class="trows">
+    <div class="trow">
+      <div class="tmeta"><span class="tr">Display</span><span class="tn">Bricolage Grotesque</span><span class="ts">Light 300 · -0.02em</span></div>
+      <div class="t-disp">El proceso<br>es la ventaja.</div>
+    </div>
+    <div class="trow">
+      <div class="tmeta"><span class="tr">Títulos</span><span class="tn">Bricolage Grotesque</span><span class="ts">Bold 700 · -0.01em</span></div>
+      <div class="t-head">Estrategia que factura</div>
+    </div>
+    <div class="trow">
+      <div class="tmeta"><span class="tr">Cuerpo</span><span class="tn">DM Sans</span><span class="ts">Light 300 · 16px · 1.85</span></div>
+      <div class="t-bod">Kreanding construye los sistemas que convierten el conocimiento en facturación real. No teoría. No motivación de Instagram. Proceso documentado, ejecutado y medido en resultados.</div>
+    </div>
+    <div class="trow" style="border-bottom:none;">
+      <div class="tmeta"><span class="tr">Labels</span><span class="tn">DM Sans</span><span class="ts">Medium 500 · 9px · LS .36em</span></div>
+      <div class="t-lbl">Sistemas · Estrategia · Resultados</div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<div class="voice">
+  <div class="voice-in">
+    <div>
+      <span class="eyebrow">Voz de Marca</span>
+      <p class="vq">"No vendemos motivación.<br>Vendemos el <em>sistema</em> que hace<br>que tu negocio facture mientras<br>los demás siguen soñando."</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><span class="pn">Directo</span><span class="pd">Sin rodeos. Sin humo. Lo que necesitas saber, dicho como es.</span></div>
+      <div class="pillar"><span class="pn">Rebelde</span><span class="pd">Contra el sistema que te enseñó a esperar. Pro el sistema que te enseña a construir.</span></div>
+      <div class="pillar"><span class="pn">On Fire</span><span class="pd">Alta energía, latinoamericana, echada pa'lante. El conocimiento que te faltaba.</span></div>
+      <div class="pillar"><span class="pn">Sólido</span><span class="pd">Todo respaldado por casos reales, métricas reales, resultados reales.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLICATIONS -->
+<div class="apps-bg">
+  <div class="apps-in">
+    <span class="eyebrow">Aplicaciones</span>
+    <h2 class="sh">La marca en el mundo real.</h2>
+    <div class="apps-grid">
+
+      <div class="mcard dk">
+        <div class="mc-top">
+          <svg width="13" height="14" viewBox="0 0 1016 1075"><use href="#logo-inverted"/></svg>
+          <div class="mc-wm d">Kreanding</div>
+        </div>
+        <div class="mc-bot">
+          <div class="mc-name d">Samuel Montoya</div>
+          <div class="mc-role">Founder & CEO</div>
+          <div class="mc-contact">samuel@kreanding.com · kreanding.com</div>
+        </div>
+      </div>
+
+      <div class="mcard lt">
+        <div class="mc-top">
+          <svg width="13" height="14" viewBox="0 0 1016 1075"><use href="#logo-original"/></svg>
+          <div class="mc-wm l">Kreanding</div>
+        </div>
+        <div class="mc-bot">
+          <div class="mc-name l">Samuel Montoya</div>
+          <div class="mc-role" style="color:var(--amber-dim);">Founder & CEO</div>
+          <div class="mc-contact">samuel@kreanding.com · kreanding.com</div>
+        </div>
+      </div>
+
+      <div class="mslide">
+        <div class="sl-eye">El problema que resolvemos</div>
+        <div class="sl-title">El 80% de los negocios en LATAM no tienen un sistema. Tienen intuición.</div>
+        <div class="sl-bod">Kreanding convierte esa intuición en proceso documentado, ejecutable y escalable. Sin humo. Con métricas reales.</div>
+        <div class="sl-logo">
+          <svg width="9" height="9" viewBox="0 0 1016 1075" opacity=".25"><use href="#logo-inverted"/></svg>
+          <div class="sl-wm">Kreanding</div>
+        </div>
+      </div>
+
+      <div class="msocial">
+        <div class="so-top">
+          <div class="so-num">01</div>
+          <svg width="14" height="15" viewBox="0 0 1016 1075"><use href="#logo-original"/></svg>
+        </div>
+        <div class="so-body">
+          <div class="so-title">El proceso es la ventaja.</div>
+          <div class="so-text">No es talento. No es suerte. Es el sistema que ejecutas todos los días mientras los demás esperan inspiración.</div>
+        </div>
+        <div class="so-footer">
+          <div class="so-handle">@kreanding</div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:9px;color:var(--dust);letter-spacing:.16em;text-transform:uppercase;">kreanding.com</div>
+        </div>
+      </div>
+
+      <div class="mweb">
+        <div class="web-bar">
+          <div class="web-wm">
+            <svg width="11" height="12" viewBox="0 0 1016 1075"><use href="#logo-original"/></svg>
+            Kreanding
+          </div>
+          <div class="web-links">
+            <span class="web-link">Servicios</span>
+            <span class="web-link">Casos</span>
+            <span class="web-link">Método</span>
+          </div>
+          <button class="btn-amber">Agendar llamada</button>
+        </div>
+        <div class="web-hero">
+          <div class="web-eye">Firma de estrategia · Colombia para el mundo</div>
+          <div class="web-h1">Construimos el sistema que hace que tu negocio <span>facture.</span></div>
+          <div class="web-sub">Kreanding trabaja con empresas que quieren dejar de improvisar y empezar a escalar con procesos reales, medibles y repetibles.</div>
+          <div class="web-btns">
+            <button class="btn-amber">Ver casos de éxito</button>
+            <button class="btn-outline">Conocer el método</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div class="foot-logo">
+    <div class="foot-wm">Kreanding</div>
+    <div class="foot-tag">Construido con proceso. Medido en resultados.</div>
+  </div>
+  <div class="foot-meta">
+    <div class="foot-item">Identidad de Marca v5.0</div>
+    <div class="foot-item">Samuel Montoya · Fundador</div>
+    <div class="foot-item">kreanding.com</div>
+  </div>
+</div>
+
+</body>
+</html>
